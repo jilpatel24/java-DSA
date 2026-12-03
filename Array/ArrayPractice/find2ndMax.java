@@ -18,8 +18,13 @@ public class p1{
     //  for (int i = 0; i < arr.length; i++) {
     //     if(arr[i] < max && arr[i] > s_max){
     //        s_max = arr[i];   
-    // }
-    //  }
+    // }OR
+      // INT TEMP = MAX;
+      //  IF(ARR[I] > S_MAX){
+      //     IF(S_MAX != TEMP){
+      //       S_MAX = ARR[I];
+      //  }
+         //  }
 
     // System.out.println("2nd max : "+s_max);
     //optimized solution
