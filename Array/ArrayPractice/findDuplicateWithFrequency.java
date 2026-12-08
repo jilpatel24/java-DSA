@@ -1,10 +1,13 @@
-public class p1{
+public class Main{
   public static void main(String[] args) {
-      int[] arr = {10, 32, 43, 3, 21, 65, 87, 65, 10, 32};
-    
+      int[] arr = {2,3,2,5,3,2,7};
+     boolean[] visited = new boolean[arr.length];//we use this bcz it stores multiple values as peer index and keep record of old indexing or value
       
       System.out.println("Duplicate element : ");
       for (int i = 0; i < arr.length; i++) {
+        if(visited[i]){
+            continue;
+        }
         int dup = 1;
          for (int j = i+1; j < arr.length; j++) {
              if(arr[i] == arr[j]){
