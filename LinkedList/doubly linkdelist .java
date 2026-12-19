@@ -18,16 +18,18 @@ public class Main{
     }
     public void InsertAtLast(int val){
         Node node = new Node(val);
+        Node temp = head;
       
-        if(tail == null){
-            insertAtFst(val);
+       while(temp.next!=null){
+        temp = temp.next;
+       }
+        if(head == null){
+            head = node;
+            return;
         }
-        node.prev = tail;
-        tail.next = node;
+        node.prev = temp;
+        temp.next = node;
         node.next = null;
-        
-       
-        tail = node;
         size++;
     }
     // public void insert(int val,int index){
