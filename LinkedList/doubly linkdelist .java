@@ -32,62 +32,93 @@ public class Main{
         node.next = null;
         size++;
     }
-    // public void insert(int val,int index){
-    //     if(index == 0){
-    //         insertAtFst(val);
-    //         return;
-    //     }
-    //     if(index == size){
-    //         InsertAtLast(val);
-    //         return;
-    //     }
-    //     Node temp = head;
-    //     for (int i = 1; i < index; i++) {
-    //         temp = temp.next;
-    //     }
-    //     Node node = new Node(val,temp.next);
-    //     temp.next = node;
-
-    // }
-    // public int deleteAtFst(){
-    //     int val = head.value;
-    //     head = head.next;
-    //     if(head == null){
-    //         tail = null;
-    //     }
-    //     size--;
-    //     return val;
-    // }
-    // public int deleteAtLast(){
-    //     if(size <= 1){
-    //         return deleteAtFst();
-    //     }
-    //     Node SndLast = get(size-2);
-    //    int val = tail.value;
-    //    tail = SndLast;
-    //    tail.next = null;
-    //    return val; 
-    // }
-    // public Node get(int ind){
-    //     Node node = head;
-    //     for (int i = 0; i < ind; i++) {
-    //         node = node.next;
-    //     }
-    //     return node;
-    // }
-    // public int delete(int index){
-    //     if(index == 0){
-    //         return deleteAtFst();
-    //     }
-    //     if(index == size - 1){
-    //         return deleteAtLast();
-    //     }
-    //     Node prev = get(index - 1);
-    //     int val = prev.next.value;
-
-    //     prev.next = prev.next.next;
-    //     return val;
-    // }
+    public void insert(int val,int index){
+         Node node = new Node(val);
+        if(index < 0){
+            System.out.println("Invalid");
+            return;
+        }//when index is zero
+        if(index == 0){
+             Node temp = node;
+             node.next = head;
+           if(head != null){
+             head.prev = node;
+           }else{
+            tail = node;
+           }
+           head = node;
+           return;
+        }//index is greater than 0 
+         Node temp = head;
+        for (int i = 0; i < index-1; i++) {
+            if(temp == null){
+                System.out.println("Invalid");
+                return;
+            }
+           temp = temp.next; 
+        }
+        node.next = temp.next;
+        node.prev = temp;
+        if(temp.next != null){
+            temp.next.prev = node;//go to next node and update its prev
+        }else{
+            tail = node;
+        }
+       temp.next = node;
+       
+    }
+    public int deleteAtFst(){
+        int val = head.value;
+        Node temp = head;
+        head = head.next;
+        if(head != null){
+            head.prev = null;
+        }else{
+            tail = null;
+        }
+        temp.prev = null;
+        temp.next = null;
+        size--;
+        return val;
+    }
+    public int deleteAtLast(){
+        if(head == null){
+       return -1; 
+       }
+       int val = tail.value;
+       if(head == tail){
+        head = null;
+        tail = null;
+       }else{
+        tail = tail.prev;
+        tail.next = null;
+       }
+       size--;
+       return val; 
+    }
+  
+    public int delete(int index){
+        if(head == null || index < 0 || index >= size){
+            return -1;
+        }
+        Node temp = head;
+        for (int i = 0; i < index; i++) {
+            temp=temp.next;
+        }
+        int val = temp.value;
+        if(temp == head){
+            head = head.next;
+         }else{
+            temp.prev.next = temp.next;
+         }
+        if(temp == tail){
+        tail=tail.prev;
+        }else{
+            temp.next.prev = temp.prev;
+        }
+        size--;
+        return val;
+    }
     public void display(){
         Node temp = head;
 
@@ -110,6 +141,7 @@ public class Main{
         this.next = next;
         this.prev = prev;
     }
+    
 }
     public static void main(String[] args) {
         Main obj = new Main();
@@ -118,10 +150,10 @@ public class Main{
         obj.insertAtFst(10);
         obj.InsertAtLast(40);
         obj.InsertAtLast(50);
-        // obj.insert(40, 3);
-        // System.out.println(obj.deleteAtFst()+" is removed ");
+        obj.insert(25, 2);
+        System.out.println(obj.deleteAtFst()+" is removed ");
         //  System.out.println(obj.deleteAtLast()+" is removed ");
-        //   System.out.println(obj.delete(1)+" is removed ");
+          System.out.println(obj.delete(1)+" is removed ");
         obj.display();
         
     }
